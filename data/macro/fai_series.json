@@ -187,5 +187,14 @@
 "realestate_yoy": null,
 "title": "2026年1—10月份全国固定资产投资基本情况",
 "url": "https://www.stats.gov.cn/sj/zxfb/202611/t20261116_1965841.html"
+},
+{
+"period": "2026-11",
+"year": 2026,
+"month": 11,
+"ytd_yoy": -8.9,
+"realestate_yoy": null,
+"title": "2026年1—11月份全国固定资产投资基本情况",
+"url": "https://www.stats.gov.cn/sj/zxfb/202612/t20261215_1966082.html"
 }
 ]
