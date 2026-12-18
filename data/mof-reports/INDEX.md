@@ -2,7 +2,7 @@
 
 Source: https://www.mof.gov.cn/zhengwuxinxi/redianzhuanti/quanguocaizhengshouzhiqingkuang/
 
-189 reports, 20080828–20261119
+190 reports, 20080828–20261218
 
 | Date | Title | Text file |
 |---|---|---|
@@ -195,3 +195,4 @@ Source: https://www.mof.gov.cn/zhengwuxinxi/redianzhuanti/quanguocaizhengshouzhi
 | 2026-09-28 | 2025年全国政府采购简要情况 | `text/t20260928_3998199.txt` |
 | 2026-10-23 | 2026年前三季度财政收支情况 | `text/t20261023_4003380.txt` |
 | 2026-11-19 | 2026年1-10月财政收支情况 | `text/t20261119_4004986.txt` |
+| 2026-12-18 | 2026年1-11月财政收支情况 | `text/t20261218_4006919.txt` |
