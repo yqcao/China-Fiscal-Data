@@ -67,12 +67,16 @@ def rows_from_pdf(path):
             continue
         idx, lab, unit, val = m.groups()
         idx = int(idx)
-        if idx in seen:              # later pages repeat nothing, but be safe
+        lab = norm(re.sub(r'^[一-鿿]{0,8}\s+', '', lab).strip())   # strip vertical group text
+        # Not on 序号 alone: the 2026-09 table numbers two different rows 5, and
+        # dropping the second shifted every insurance scheme up one slot.
+        if idx == 1 and out:         # 2023-03 appends the Jan and Feb tables; read the first only
+            break
+        if (idx, lab) in seen:
             continue
-        seen.add(idx)
-        lab = re.sub(r'^[一-鿿]{0,8}\s+', '', lab).strip()   # strip vertical group text
-        out.append((idx, norm(lab), unit, to_num(val)))
-    return sorted(out)
+        seen.add((idx, lab))
+        out.append((idx, lab, unit, to_num(val)))
+    return out                       # table order, which the scheme matching relies on
 
 def rows_from_xls(path):
     """-> [(idx, label, unit, value, group)] in table order."""
@@ -140,6 +144,9 @@ def build(period, rows, src):
                 scheme = SCHEMES[slot] if 0 <= slot < len(SCHEMES) else None
             if scheme:
                 rec[f'{scheme}_{TRIPLE[lab]}'] = val
+    if src == 'pdf' and len(order) != len(SCHEMES):
+        sys.exit(f'{period}: found {len(order)} insurance schemes, expected {len(SCHEMES)}'
+                 ' — table layout changed, check the PDF')
     # derived: fund balance for each scheme
     for s in ALL_SCHEMES:
         r, e = rec[f'{s}_rev'], rec[f'{s}_exp']

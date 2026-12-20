@@ -91,7 +91,7 @@ def signed(direction, val):
 # --- Listing: collect NBS monthly macro reports (国民经济运行) --------------
 def collect_reports(max_pages=int(os.environ.get('TRADE_MAX_PAGES', '24'))):
     """Paginate the listing; YIELD (url, title) for the monthly macro reports
-    whose title contains 国民经济 (these carry the trade paragraph), as they are
+    whose title contains 国民经济 or 经济运行 (these carry the trade paragraph), as they are
     discovered. Crawls a fixed number of pages; only stops after 3 consecutive
     fetch errors (a single slow/timing-out page is retried, not fatal)."""
     seen, n, fails = set(), 0, 0
@@ -107,7 +107,8 @@ def collect_reports(max_pages=int(os.environ.get('TRADE_MAX_PAGES', '24'))):
             continue
         for href, inner in re.findall(r'<a\s+[^>]*href="([^"]+?\.html)"[^>]*>(.*?)</a>', t, re.S):
             title = html.unescape(re.sub(r'\s+', '', re.sub(r'<[^>]+>', '', inner)))
-            if '国民经济' not in title:
+            # some months drop 国民: '11月份经济运行总体平稳…', '前三季度经济运行…'
+            if '国民经济' not in title and '经济运行' not in title:
                 continue
             if href.startswith('http'):  url = href
             elif href.startswith('./'):  url = LIST+href[2:]

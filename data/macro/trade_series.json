@@ -120,6 +120,18 @@
 "url": "https://www.stats.gov.cn/sj/zxfb/202509/t20250915_1961181.html"
 },
 {
+"period": "2025-09",
+"year": 2025,
+"month": 9,
+"exports_yoy": 7.1,
+"imports_yoy": -0.2,
+"total_yoy": 4.0,
+"basis": "RMB",
+"cumulative": true,
+"title": "前三季度经济运行稳中有进高质量发展取得积极成效",
+"url": "https://www.stats.gov.cn/sj/zxfb/202510/t20251020_1961612.html"
+},
+{
 "period": "2025-10",
 "year": 2025,
 "month": 10,
@@ -192,6 +204,18 @@
 "url": "https://www.stats.gov.cn/sj/zxfb/202606/t20260616_1963954.html"
 },
 {
+"period": "2026-06",
+"year": 2026,
+"month": 6,
+"exports_yoy": 13.4,
+"imports_yoy": 22.1,
+"total_yoy": 16.9,
+"basis": "RMB",
+"cumulative": true,
+"title": "上半年经济运行在合理区间新动能快速成长",
+"url": "https://www.stats.gov.cn/sj/zxfb/202607/t20260715_1964121.html"
+},
+{
 "period": "2026-07",
 "year": 2026,
 "month": 7,
@@ -216,6 +240,18 @@
 "url": "https://www.stats.gov.cn/sj/zxfb/202609/t20260915_1965307.html"
 },
 {
+"period": "2026-09",
+"year": 2026,
+"month": 9,
+"exports_yoy": 16.4,
+"imports_yoy": 22.3,
+"total_yoy": 18.8,
+"basis": "RMB",
+"cumulative": true,
+"title": "前三季度经济运行总体平稳高质量发展取得新成效",
+"url": "https://www.stats.gov.cn/sj/zxfb/202610/t20261019_1965618.html"
+},
+{
 "period": "2026-10",
 "year": 2026,
 "month": 10,
@@ -226,5 +262,17 @@
 "cumulative": false,
 "title": "10月份国民经济运行总体平稳、向新向优",
 "url": "https://www.stats.gov.cn/sj/zxfb/202611/t20261116_1965844.html"
+},
+{
+"period": "2026-11",
+"year": 2026,
+"month": 11,
+"exports_yoy": 23.4,
+"imports_yoy": 34.3,
+"total_yoy": 27.8,
+"basis": "RMB",
+"cumulative": false,
+"title": "11月份经济运行总体平稳向新向优态势明显",
+"url": "https://www.stats.gov.cn/sj/zxfb/202612/t20261215_1966084.html"
 }
 ]

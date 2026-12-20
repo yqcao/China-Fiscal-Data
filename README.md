@@ -186,10 +186,10 @@ This is the **third** of the four budget accounts (社会保险基金预算) —
 fiscal report does *not* cover — plus the employment indicators.
 
 - **Source:** https://www.mohrss.gov.cn/SYrlzyhshbzb/zwgk/szrs/tjsj/
-- **Coverage:** 160 monthly releases, 2013-01 → 2026-06 (82 `.xls` + 78 `.pdf`, 9.5 MB)
+- **Coverage:** 164 monthly releases, 2013-01 → 2026-10 (82 `.xls` + 82 `.pdf`, 10.0 MB)
 
 ```
-files/               160 source attachments, named mohrss_YYYY-MM.{xls,pdf}
+files/               164 source attachments, named mohrss_YYYY-MM.{xls,pdf}
 catalog.json         per-release: period, title, article URL, attachment URL, local file
 INDEX.md             human-readable, date-sorted table
 mohrss_series.json   38 parsed fields per month (see below)

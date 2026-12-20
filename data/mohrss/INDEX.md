@@ -2,7 +2,7 @@
 
 Source: https://www.mohrss.gov.cn/SYrlzyhshbzb/zwgk/szrs/tjsj/
 
-160 monthly releases, 2013-01 – 2026-06 (82 .xls + 78 .pdf, 9.6 MB)
+164 monthly releases, 2013-01 – 2026-10 (82 .xls + 82 .pdf, 10.0 MB)
 
 **Collection is browser-assisted.** The site sits behind a JavaScript bot challenge that
 plain HTTP clients (curl / urllib) cannot satisfy — they receive a ~1 KB cookie-setting stub
@@ -172,3 +172,7 @@ unattended; see the README for the refresh procedure.
 | 2026-04 | 2026年1-4月人力资源和社会保障主要统计数据 | `files/mohrss_2026-04.pdf` | [link](https://www.mohrss.gov.cn/SYrlzyhshbzb/zwgk/szrs/tjsj/202606/t20260601_577385.html) |
 | 2026-05 | 2026年1-5月人力资源和社会保障主要统计数据 | `files/mohrss_2026-05.pdf` | [link](https://www.mohrss.gov.cn/SYrlzyhshbzb/zwgk/szrs/tjsj/202607/t20260703_579497.html) |
 | 2026-06 | 2026年1-6月人力资源和社会保障主要统计数据 | `files/mohrss_2026-06.pdf` | [link](https://www.mohrss.gov.cn/SYrlzyhshbzb/zwgk/szrs/tjsj/202608/t20260803_581434.html) |
+| 2026-07 | 2026年1-7月人力资源和社会保障主要统计数据 | `files/mohrss_2026-07.pdf` | [link](https://www.mohrss.gov.cn/SYrlzyhshbzb/zwgk/szrs/tjsj/202608/t20260827_582870.html) |
+| 2026-08 | 2026年1-8月人力资源和社会保障主要统计数据 | `files/mohrss_2026-08.pdf` | [link](https://www.mohrss.gov.cn/SYrlzyhshbzb/zwgk/szrs/tjsj/202610/t20261009_587904.html) |
+| 2026-09 | 2026年1-9月人力资源和社会保障主要统计数据 | `files/mohrss_2026-09.pdf` | [link](https://www.mohrss.gov.cn/SYrlzyhshbzb/zwgk/szrs/tjsj/202611/t20261120_599979.html) |
+| 2026-10 | 2026年1-10月人力资源和社会保障主要统计数据 | `files/mohrss_2026-10.pdf` | [link](https://www.mohrss.gov.cn/SYrlzyhshbzb/zwgk/szrs/tjsj/202611/t20261130_601635.html) |
