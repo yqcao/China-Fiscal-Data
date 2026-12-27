@@ -979,7 +979,7 @@ document.getElementById('taxsel').onchange=e=>drawComposition('c_tax_pie','c_tax
 document.getElementById('expsel').onchange=e=>drawComposition('c_exp_pie','c_exp_grow','exp_items',e.target.value);
 document.getElementById('lgbsel').onchange=e=>drawUse(e.target.value);
 function seg(id,cb){document.querySelectorAll('#'+id+' button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#'+id+' button').forEach(x=>x.classList.remove('on'));b.classList.add('on');cb(b.dataset.v);});}
-seg('basis',v=>{basis=v;drawGen();drawFund();drawLGB();drawRefiRepay();kpis();});
+seg('basis',v=>{basis=v;drawGen();drawFund();drawLGB();drawRefiRepay();renderKPIs();});
 seg('split',v=>{split=v;drawGen();});
 seg('lang',v=>{lang=v;document.body.classList.toggle('lang-en',v==='en');document.body.classList.toggle('lang-zh',v==='zh');applyDataL();fillSel('taxsel');fillSel('expsel');fillLgbSel();drawAll();});
 
