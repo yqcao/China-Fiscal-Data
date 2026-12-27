@@ -40,6 +40,7 @@ section{margin:2.2rem 0}
 .card h3{font-size:.98rem;margin:.1rem 0 .15rem;font-weight:600}
 .card h3 .zh{font-size:.82rem}
 .card .note{font-size:.76rem;color:var(--mut);margin:0 0 .3rem}
+.fnote{font-size:.78rem;color:var(--mut);margin:0 0 .6rem}.fnote a{color:var(--mut)}
 .subhead{display:flex;align-items:center;gap:.5rem;margin:.4rem 0 .5rem;font-weight:600}
 .chart{width:100%;height:330px}.chart.sm{height:300px}
 .row2{display:grid;grid-template-columns:1fr 1fr;gap:1.1rem}
@@ -140,10 +141,15 @@ footer{margin-top:1.6rem;font-size:.78rem;color:var(--mut)}footer a{color:var(--
     <div class="kpis" id="kpi_psl"></div>
     <div class="row2">
       <div class="card"><h3 data-l="Balance, month-end|月末余额"></h3>
-        <p class="note" data-l="RMB tn. The PBOC stopped publishing the monthly balance after May 2025. The dashed line is our estimate: the May 2025 balance plus the PBOC’s monthly net lending since. It agrees with the rounded quarter-end balances in the PBOC’s monetary policy reports through September 2026.|万亿元。人民银行自2025年5月后不再按月公布余额。虚线为自行估算：以2025年5月末余额加此后各月净投放得出，与截至2026年9月的《货币政策执行报告》季末余额（四舍五入数）一致。"></p><div id="c_psl_bal" class="chart sm"></div></div>
+        <p class="note" data-l="RMB tn. Dashed: our estimate, because the PBOC stopped publishing the monthly balance after May 2025. See the footnote.|万亿元。虚线为自行估算：人民银行自2025年5月后不再按月公布余额，见下方脚注。"></p><div id="c_psl_bal" class="chart sm"></div></div>
       <div class="card"><h3 data-l="Monthly net lending|当月净投放"></h3>
         <p class="note" data-l="RMB bn, PBOC figures. Above zero: new lending exceeds repayment.|十亿元，人民银行公布数。大于零表示投放多于归还。"></p><div id="c_psl_net" class="chart sm"></div></div>
     </div>
+    <p class="fnote"><b data-l="Footnote: how the PSL balance is calculated.|脚注：PSL余额的计算方法。"></b> <span id="psl_fn"></span>
+      <span data-l="PBOC sources:|人民银行来源："></span>
+      <a href="https://www.pbc.gov.cn/zhengcehuobisi/125207/125213/125437/2161446/2161457/index.html" target="_blank" rel="noopener" data-l="balance to May 2025|截至2025年5月的余额"></a> ·
+      <a href="https://www.pbc.gov.cn/zhengcehuobisi/125207/125213/5727710/index.html" target="_blank" rel="noopener" data-l="monthly net lending|各月净投放"></a> ·
+      <a href="https://www.pbc.gov.cn/zhengcehuobisi/125207/125227/125957/index.html" target="_blank" rel="noopener" data-l="monetary policy reports|货币政策执行报告"></a></p>
   </section>
 
   <!-- SECTION 4 -->
@@ -690,7 +696,16 @@ function drawDepPsl(){
     [L('Net Lending YTD',''),'年初至今净投放',sgn(ytd(PSL,p,'net')),p0?vs(ytd(PSL,p0,'net')):'',null]]);
   drawStock('c_dep_bal',DEP,[{n:L('Fiscal deposits','财政性存款'),c:C.land,on:()=>true}]);
   drawFlow('c_dep_chg',DEP,'chg',L('Monthly change','当月变动'),C.land);
-  const end=last(PSL.filter(r=>r.src==='pboc')).period;   // the dashed line starts at the last published balance
+  const pub=last(PSL.filter(r=>r.src==='pboc')), end=pub.period;   // the dashed line starts at the last published balance
+  const b1=v=>(v<0?'−':'')+Math.abs(v).toLocaleString('en-US',{minimumFractionDigits:1,maximumFractionDigits:1});
+  const mon=r=>L(MON[r.month]+' '+r.year,r.year+'年'+r.month+'月');
+  document.getElementById('psl_fn').textContent=
+    L('Through '+mon(pub)+', the balance is the PBOC’s own month-end figure. The PBOC has since published only each month’s lending and repayment, so later balances are our calculation, not official statistics: previous month’s balance + PSL lent − PSL repaid. ',
+      mon(pub)+'及以前为人民银行公布的月末余额。此后人民银行仅公布各月投放与回笼，故其后余额为自行计算，并非官方统计：上月余额＋当月投放−当月回笼。')
+    +(p.src==='derived'?L('For '+mon(p)+': RMB '+b1(pub.bal)+'bn ('+mon(pub)+') '+(p.bal<pub.bal?'− ':'+ ')+b1(Math.abs(p.bal-pub.bal))+'bn (net change since) = RMB '+b1(p.bal)+'bn. ',
+      '以'+mon(p)+'为例：'+b1(pub.bal)+'（'+mon(pub)+'）'+(p.bal<pub.bal?'−':'＋')+b1(Math.abs(p.bal-pub.bal))+'（其后累计净变动）＝'+b1(p.bal)+'（十亿元）。'):'')
+    +L('Check: the PBOC’s quarterly monetary policy reports give the quarter-end balance rounded to RMB 0.1tn, and our figures match all six from June 2025 to September 2026.',
+      '核对：人民银行季度《货币政策执行报告》公布季末余额（四舍五入至0.1万亿元），2025年6月至2026年9月共六个季末均与本页一致。');
   drawStock('c_psl_bal',PSL,[{n:L('Published by PBOC','人民银行公布'),c:C.gen,on:r=>r.src==='pboc'},
     {n:L('Our estimate','自行估算'),c:C.gen,dash:true,on:r=>r.src==='derived'||r.period===end}]);
   drawFlow('c_psl_net',PSL,'net',L('Net lending','净投放'),C.gen);
